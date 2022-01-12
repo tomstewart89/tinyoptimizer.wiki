@@ -20,7 +20,9 @@ Matrix<3,5> M;
 M(0,3) = 500.0;
 ```
 ## A Curiously Recurring Matrix Class ([54eef98](https://github.com/tomstewart89/tiny-sqp-solver/commit/54eef98f48bb066ee9e28d5245ad5c9b11890440))
-As we'll see as we get further into writing this solver, it's often helpful to define more abstract matrices; for example ones that return 0.0 for every element or even ones that represent a [view](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.view.html) of a larger matrix. For that reason it'd be nice for that `operator()` above to be [polymorphic](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) i.e. to define matrices that do different things when `operator()` is called but nonetheless still have the look and feel of the matrix we defined above.
+As we'll see as we get further into writing this solver, it's often helpful to define more abstract matrices; for example ones that return 0.0 for every element or even ones that represent a [view](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.view.html) of a larger matrix.
+
+For that reason it'd be nice for that `operator()` above to be [polymorphic](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) i.e. to define matrices that do different things when `operator()` is called but nonetheless still have the look and feel of the matrix we defined above.
 
 One straightforward way to do that is to use a `virtual` function but a more fun ([type 2 fun](https://www.rei.com/blog/climb/fun-scale) that is) approach is to use an idiom called the [Curiously Recurring Template Pattern](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) (CRTP). CRTP lets us define polymorphic functions that are resolved at compile time rather than at runtime which cuts down the overhead of looking up a function in a vtable.
 
