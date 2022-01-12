@@ -73,7 +73,22 @@ Both `Matrix` and `Zeros` can be referred to via a reference to `MatrixBase` so 
 ## Matrix References and Transposes ([65c1aa1](https://github.com/tomstewart89/tiny-sqp-solver/commit/65c1aa1efdc41e115d5b5d6c6845de86785790e0))
 
 
+
 ## Adding Operators ([4e43c71](https://github.com/tomstewart89/tiny-sqp-solver/commit/4e43c71c25d38a61dd80ab63de02044652f61c6f))
 
-It's tempting at this point, to go crazy and add _all_ the operators but since this project is meant to be tiny* I abstrained and just defined the functions that we'll actually need to implement for the solver. As it turned out those operators were as follows:
+So at this point we have a nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
+```cpp
+Matrix<3,5> A;
+Matrix<3,5> B;
+Matrix<3,5> C = A + B * 2.0;
+```
+It's tempting to go crazy and define _all_ the operators but since this project is meant to be tiny* let's abstain and just define the functions that we'll actually need to implement for the solver. As it turns out those operators are as follows:
 
+* Matrix Multiplication
+* Matrix Addition
+* Matrix Subtraction
+* Elementwise Multiplication by a Scalar
+* Elementwise Subtraction by a Scalar
+* [Euclidean Norm](https://mathworld.wolfram.com/L2-Norm.html)
+
+Let's walk through defining one of these operators and the rest are basically just variations on that theme. If you'd like to see these operators in action you can also take a look at [the tests](https://github.com/tomstewart89/tiny-sqp-solver/blob/main/test/test_matrix.cpp).
