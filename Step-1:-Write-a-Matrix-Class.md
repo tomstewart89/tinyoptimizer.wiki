@@ -68,11 +68,29 @@ class Zeros : public MatrixBase<Zeros<Rows, Cols>, Rows, Cols>
     double operator()(int i, int j = 0) const { return 0.0; }
 };
 ```
-Both `Matrix` and `Zeros` can be referred to via a reference to `MatrixBase` so this means that we're free to define functions that accept two `MatrixBase`s (and say add them together) and none will be the wiser as to the fact that the second `MatrixBase&` is actually a `Zeros&`. We'll define those operators shorty but first, let's get a little more carried away with defining different matrix types.
+Both `Matrix` and `Zeros` can be referred to via a reference to `MatrixBase` so this means that we're free to define functions that accept two `MatrixBase`s (and say add them together) and none will be the wiser as to the fact that the second `MatrixBase&` is actually a `Zeros&`. We'll define those operators shorty but first, let's get a define a few more matrix types.
 
 ## Matrix References and Transposes ([65c1aa1](https://github.com/tomstewart89/tiny-sqp-solver/commit/65c1aa1efdc41e115d5b5d6c6845de86785790e0))
 
+`Zeros` matrices are nice for initializing other matrices to zero but outside of that they're not very useful. Fortunately, now that we have our polymorphic `operator()` all set up we can define a `Reference` matrix which does simplify things quite a bit, especially when we come to building the KKT matrix.
 
+```cpp
+template <typename RefType, int Rows, int Cols>
+class MatrixRef : public MatrixBase<MatrixRef<RefType, Rows, Cols>, Rows, Cols>
+{
+    RefType &parent_;
+    const int row_offset_;
+    const int col_offset_;
+
+   public:
+    explicit MatrixRef(RefType &parent, int row_offset, int col_offset)
+        : parent_(parent), row_offset_(row_offset), col_offset_(col_offset) {}
+
+    double &operator()(int i, int j) { return parent_(i + row_offset_, j + col_offset_); }
+};
+```
+
+We can also define `Transpose`s
 
 ## Adding Operators ([4e43c71](https://github.com/tomstewart89/tiny-sqp-solver/commit/4e43c71c25d38a61dd80ab63de02044652f61c6f))
 
