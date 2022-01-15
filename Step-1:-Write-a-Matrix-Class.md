@@ -20,7 +20,7 @@ Matrix<3,5> M;
 M(0,3) = 500.0;
 ```
 ## A Curiously Recurring Matrix Class ([54eef98](https://github.com/tomstewart89/tiny-sqp-solver/commit/54eef98f48bb066ee9e28d5245ad5c9b11890440))
-As we'll see as we get further into writing this solver, it's often helpful to define more abstract matrices; for example ones that return 0.0 for every element or even ones that represent a [view](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.view.html) of a larger matrix.
+As we'll see as we get further into writing this solver, it's often helpful to define more abstract matrices; for example ones that return 0.0 for every element or even ones that represent a block of a larger matrix.
 
 For that reason it'd be nice for that `operator()` above to be [polymorphic](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) i.e. to define matrices that do different things when `operator()` is called but nonetheless still have the look and feel of the matrix we defined above.
 
@@ -68,39 +68,35 @@ class Zeros : public MatrixBase<Zeros<Rows, Cols>, Rows, Cols>
     double operator()(int i, int j = 0) const { return 0.0; }
 };
 ```
-Both `Matrix` and `Zeros` can be referred to via a reference to `MatrixBase` so this means that we're free to define functions that accept two `MatrixBase`s (and say add them together) and none will be the wiser as to the fact that the second `MatrixBase&` is actually a `Zeros&`. We'll define those operators shorty but first, let's get a define a few more matrix types.
-
-## Matrix References and Transposes ([65c1aa1](https://github.com/tomstewart89/tiny-sqp-solver/commit/65c1aa1efdc41e115d5b5d6c6845de86785790e0))
-
-`Zeros` matrices are nice for initializing other matrices to zero but outside of that they're not very useful. Fortunately, now that we have our polymorphic `operator()` all set up we can define a `Reference` matrix which does simplify things quite a bit, especially when we come to building the KKT matrix.
+Similarly, here's a matrix type that allows us to manipulate the elements within a submatrix of some parent matrix. Note that `Block`s share the memory of their parent so any modifications in the block will also be reflected in the parent.
 
 ```cpp
 template <typename RefType, int Rows, int Cols>
-class MatrixRef : public MatrixBase<MatrixRef<RefType, Rows, Cols>, Rows, Cols>
+class Block : public MatrixBase<Block<RefType, Rows, Cols>, Rows, Cols>
 {
     RefType &parent_;
     const int row_offset_;
     const int col_offset_;
 
    public:
-    explicit MatrixRef(RefType &parent, int row_offset, int col_offset)
+    explicit Block(RefType &parent, int row_offset, int col_offset)
         : parent_(parent), row_offset_(row_offset), col_offset_(col_offset) {}
 
     double &operator()(int i, int j) { return parent_(i + row_offset_, j + col_offset_); }
 };
 ```
 
-We can also define `Transpose`s
+`Matrix`s, `Zeros` and `Block`s can be referred to via a reference to `MatrixBase` so this means that we're free to define functions that accept two `MatrixBase`s (and say add them together) and none will be the wiser as to the fact that the second `MatrixBase&` is actually a `Zeros&`. In the next section we'll implement a few such functions so that we can start to do more interesting things with matrices than just get their elements.
 
 ## Adding Operators ([4e43c71](https://github.com/tomstewart89/tiny-sqp-solver/commit/4e43c71c25d38a61dd80ab63de02044652f61c6f))
 
-So at this point we have a nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
+At this point we have a nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
 ```cpp
 Matrix<3,5> A;
 Matrix<3,5> B;
 Matrix<3,5> C = A + B * 2.0;
 ```
-It's tempting to go crazy and define _all_ the operators but since this project is meant to be tiny* let's abstain and just define the functions that we'll actually need to implement for the solver. As it turns out those operators are as follows:
+It's tempting to go crazy and define _all_ the operators but since this project is meant to be **tiny**optimizer, let's abstain and just define the functions that we'll actually need to implement for the solver. As it turns out those operators are as follows:
 
 * Matrix Multiplication
 * Matrix Addition
@@ -109,4 +105,43 @@ It's tempting to go crazy and define _all_ the operators but since this project 
 * Elementwise Subtraction by a Scalar
 * [Euclidean Norm](https://mathworld.wolfram.com/L2-Norm.html)
 
-Let's walk through defining one of these operators and the rest are basically just variations on that theme. If you'd like to see these operators in action you can also take a look at [the tests](https://github.com/tomstewart89/tiny-sqp-solver/blob/main/test/test_matrix.cpp).
+Defining these operators is pretty repetitive, so let's just walk through matrix multiplication and leave the rest as an exercise for the reader. I'll assume you're familiar with matrix multiplication, if not then I'm sure [wikipedia](https://en.wikipedia.org/wiki/Matrix_multiplication), will do a better job of explaining it than me.
+
+In any case, in code, we can define an `operator*` between two `MatrixBase`s as follows.
+
+```cpp
+template <typename AType, typename BType, int ARows, int ACols, int BCols>
+Matrix<ARows, BCols> operator*(const MatrixBase<AType, ARows, ACols> &matA,
+                               const MatrixBase<BType, ACols, BCols> &matB)
+{
+    Matrix<ARows, BCols> ret = Zeros<ARows, BCols>();
+
+    for (int i = 0; i < ARows; ++i)
+    {
+        for (int j = 0; j < BCols; ++j)
+        {
+            for (int k = 0; k < ACols; ++k)
+            {
+                ret(i, j) += matA(i, k) * matB(k, j);
+            }
+        }
+    }
+    return ret;
+}
+```
+With this definition defined we can now declare two matrices, (even those abstract ones we described earlier) and multiply them together like so:
+```cpp
+Matrix<5,5> A;
+Block<Matrix<5, 5>, 5, 2> B(A, 0, 3); // take the last two columns of `A` and call it `B`
+Matrix<5,2> C = A * B;
+```
+Note that the operator isn't defined when the number of columns of A don't match the number of rows of B. So if instead we tried this:
+```cpp
+Matrix<3,5> A;
+Matrix<4,7> B;
+A * B;
+```
+We'll get some cryptic compiler error to the effect of:
+```
+error: no match for ‘operator*’ (operand types are ‘tinyoptimizer::Matrix<3, 5>’ and ‘tinyoptimizer::Matrix<4, 7>’)
+```
