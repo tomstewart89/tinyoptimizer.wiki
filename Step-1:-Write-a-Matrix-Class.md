@@ -143,5 +143,5 @@ A * B;
 ```
 We'll get some cryptic compiler error to the effect of:
 ```
-error: no match for ‘operator*’ (operand types are ‘tinyoptimizer::Matrix<3, 5>’ and ‘tinyoptimizer::Matrix<4, 7>’)
+error: no match for ‘operator*’ (operand types are ‘Matrix<3, 5>’ and ‘Matrix<4, 7>’)
 ```
