@@ -90,7 +90,7 @@ class Block : public MatrixBase<Block<RefType, Rows, Cols>, Rows, Cols>
 
 ## Adding Operators ([4e43c71](https://github.com/tomstewart89/tiny-sqp-solver/commit/4e43c71c25d38a61dd80ab63de02044652f61c6f))
 
-At this point we have a nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
+At this point we have some nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
 ```cpp
 Matrix<3,5> A;
 Matrix<3,5> B;
@@ -107,14 +107,24 @@ It's tempting to go crazy and define _all_ the operators but since this project 
 
 Defining these operators is pretty repetitive, so let's just walk through matrix multiplication and leave the rest as an exercise for the reader. I'll assume you're familiar with matrix multiplication, if not then I'm sure [wikipedia](https://en.wikipedia.org/wiki/Matrix_multiplication), will do a better job of explaining it than me.
 
-In any case, in code, we can define an `operator*` between two `MatrixBase`s as follows.
+In any case, in code, we can define an `operator*` between two `MatrixBase`s as follows. Let's start with the prototype:
 
 ```cpp
 template <typename AType, typename BType, int ARows, int ACols, int BCols>
-Matrix<ARows, BCols> operator*(const MatrixBase<AType, ARows, ACols> &matA,
-                               const MatrixBase<BType, ACols, BCols> &matB)
+Matrix<ARows, BCols> operator*(const MatrixBase<AType, ARows, ACols> &A,
+                               const MatrixBase<BType, ACols, BCols> &B);
+```
+The main things to note here are that this function deals in `MatrixBase`s rather than any specific matrix type. Instead, we let the function take the template arguments `AType` and `BType` and the compiler will figure out which matrices we're using at compile time.
+
+Secondly, note that the operator isn't defined when the number of columns of A don't match the number of rows of B. So if instead we tried to multiply `MatrixBase`s with incompatible dimensions we'll get some cryptic compiler error to the effect of:
+```
+error: no match for ‘operator*’ (operand types are ‘Matrix<3, 5>’ and ‘Matrix<4, 7>’)
+```
+From there the implementation is pretty straightforward, we initialize the output `Matrix` `C` with zeros then fill in its `(i,j)`th element with the dot product between row `i` of `A` and column `j` of `B`:
+
+```cpp
 {
-    Matrix<ARows, BCols> ret = Zeros<ARows, BCols>();
+    Matrix<ARows, BCols> C = Zeros<ARows, BCols>();
 
     for (int i = 0; i < ARows; ++i)
     {
@@ -122,11 +132,11 @@ Matrix<ARows, BCols> operator*(const MatrixBase<AType, ARows, ACols> &matA,
         {
             for (int k = 0; k < ACols; ++k)
             {
-                ret(i, j) += matA(i, k) * matB(k, j);
+                C(i, j) += A(i, k) * B(k, j);
             }
         }
     }
-    return ret;
+    return C;
 }
 ```
 With this definition defined we can now declare two matrices, (even those abstract ones we described earlier) and multiply them together like so:
@@ -135,13 +145,4 @@ Matrix<5,5> A;
 Block<Matrix<5, 5>, 5, 2> B(A, 0, 3); // take the last two columns of `A` and call it `B`
 Matrix<5,2> C = A * B;
 ```
-Note that the operator isn't defined when the number of columns of A don't match the number of rows of B. So if instead we tried this:
-```cpp
-Matrix<3,5> A;
-Matrix<4,7> B;
-A * B;
-```
-We'll get some cryptic compiler error to the effect of:
-```
-error: no match for ‘operator*’ (operand types are ‘Matrix<3, 5>’ and ‘Matrix<4, 7>’)
-```
+And that's it! The other operators are basically more of the same, if you want to see them in action check out the tests for the matrix related code [here](https://github.com/tomstewart89/tinyoptimizer/blob/main/test/test_matrix.cpp).
