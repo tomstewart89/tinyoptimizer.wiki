@@ -19,7 +19,7 @@ Which is a pretty good start, using just that simple definition we can instantia
 Matrix<3,5> M;
 M(0,3) = 500.0;
 ```
-## A Curiously Recurring Matrix Class ([54eef98](https://github.com/tomstewart89/tiny-sqp-solver/commit/54eef98f48bb066ee9e28d5245ad5c9b11890440))
+## A Curiously Recurring Matrix Class
 As we'll see as we get further into writing this solver, it's often helpful to define more abstract matrices; for example ones that return 0.0 for every element or even ones that represent a block of a larger matrix.
 
 For that reason it'd be nice for that `operator()` above to be [polymorphic](https://en.wikipedia.org/wiki/Polymorphism_(computer_science)) i.e. to define matrices that do different things when `operator()` is called but nonetheless still have the look and feel of the matrix we defined above.
@@ -88,7 +88,7 @@ class Block : public MatrixBase<Block<RefType, Rows, Cols>, Rows, Cols>
 
 `Matrix`s, `Zeros` and `Block`s can be referred to via a reference to `MatrixBase` so this means that we're free to define functions that accept two `MatrixBase`s (and say add them together) and none will be the wiser as to the fact that the second `MatrixBase&` is actually a `Zeros&`. In the next section we'll implement a few such functions so that we can start to do more interesting things with matrices than just get their elements.
 
-## Adding Operators ([4e43c71](https://github.com/tomstewart89/tiny-sqp-solver/commit/4e43c71c25d38a61dd80ab63de02044652f61c6f))
+## Defining Some Matrix Operations
 
 At this point we have some nice `Matrix`-like classes, but no way to do anything with them. Let's change that by defining operator overloads so that we can add, subtract multiply etc matrices like so:
 ```cpp
