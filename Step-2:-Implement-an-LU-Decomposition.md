@@ -1,3 +1,4 @@
+# How to Actually Solve Systems of Linear Equations ([ee4ab6f](https://github.com/tomstewart89/tinyoptimizer/commit/ee4ab6f5b6bb37ae44332f60d9dae64d432f4c17))
 Here's a problem you might have run across in a high school or undergraduate maths class, solve for `x1`, `x2` and `x3` in the following:
 
 ![](https://user-images.githubusercontent.com/2457362/149852546-30e5e829-6841-420e-b384-ed315e8d1670.png)
@@ -12,10 +13,11 @@ And if we define that first matrix as `A` and the vector on the right hand side 
 
 ![linear equations](https://user-images.githubusercontent.com/2457362/149615229-f9fc3b43-628a-42f8-b9fd-da6f3f9c97e6.png)
 
-In that high school maths class you might have learned that finding `x` in this situation is a simple matter of inverting the `A` matrix and premultiplying it by `b`:
-
-Until pretty recently I was under the impression that to finding `x` in this situation is straightfoward; we just calculate the inverse of A and then multiply it with `b` like so:
+In that maths class you might have also learned that finding `x` in this situation is a simple matter of inverting the `A` matrix and premultiplying it by `b` like so:
 
 ![](https://user-images.githubusercontent.com/2457362/149615775-eedfbe23-4b0d-44c3-be90-5686fe7d36bb.png)
 
-As it turns out though, from a computational perspective this is actually really inefficient idea and almost never how this is done in practice. If you're 
+In practice though it's usually not necessary to calculate `A^-1` in order to solve for `x`. 
+
+# LU Decompositions
+As it turns out, it's possible to decompose any (non-singular) matrix `A` into two matrices  
