@@ -23,26 +23,11 @@ In practice though it's usually not necessary to calculate `A^-1` in order to so
 
 ## LU Decompositions
 
-As it turns out, it's possible to decompose any (non-singular) matrix `A` into two matrices; a lower triangular matrix multiplied by an upper triangular one:
+As it turns out, it's possible to decompose any (non-singular) matrix `A` into two matrices; a lower triangular `L` and an upper triangular `U`:
 
-![](https://user-images.githubusercontent.com/2457362/150044397-53b2ebad-f283-4030-8222-21cf57c5a335.png)
+![](https://user-images.githubusercontent.com/2457362/150122035-08321195-e96b-423d-a703-9c6e6df19d97.png)
 
+Often times it's easier to do this if we first rearrange the rows of `A` 
 
-A =
-\begin{bmatrix}
-a_{11} & a_{12} & a_{13} \\ 
-a_{12} & a_{22} & a_{23} \\ 
-a_{31} & a_{32} & a_{33} \\
-\end{bmatrix} 
-= 
-\begin{bmatrix}
-\alpha_{11} & 0 & 0 \\ 
-\alpha_{12} & \alpha_{22} & 0 \\ 
-\alpha_{31} & \alpha_{32} & \alpha_{33} \\
-\end{bmatrix}
-*
-\begin{bmatrix}
-\beta_{11} & \beta_{12} & \beta_{13} \\ 
-0 & \beta_{12} & \beta_{13} \\ 
-0 & 0 & \beta_{13} \\ 
-\end{bmatrix}
+## Forward and Backsubstitution
+
