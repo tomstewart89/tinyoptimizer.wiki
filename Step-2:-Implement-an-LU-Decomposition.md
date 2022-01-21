@@ -23,11 +23,11 @@ In practice though it's usually not necessary to calculate `A^-1` in order to so
 
 ## LU Decompositions
 
-As it turns out, it's possible to decompose any (non-singular) matrix `A` into two matrices; a lower triangular `L` and an upper triangular `U`:
+As it turns out, it's possible to decompose any (non-singular) matrix `A` into three sparse matrices (ones with lots of zeros); a permutation `P`, a lower triangular `L` and an upper triangular `U`:
 
-![](https://user-images.githubusercontent.com/2457362/150122035-08321195-e96b-423d-a703-9c6e6df19d97.png)
+![](https://user-images.githubusercontent.com/2457362/150444098-6d8c7fa7-b59a-4392-ac28-339bdb64b3b4.png)
 
-Often times it's easier to do this if we first rearrange the rows of `A` 
+The `P` matrix is kind of superficial; it's sometimes useful to rearrange the rows of `A` during the decomposition so `P` undoes that rearrangement to recover the original `A` from `L*U`. Note that the `P` in the image above is just one matrix
 
 ## Forward and Backsubstitution
 
