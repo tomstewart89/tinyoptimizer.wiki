@@ -17,3 +17,50 @@ At this point you might be wondering:
 * Why have we chosen this one specific problem set up to optimise?
 
 * This seems pretty niche, do we actually encounter many problems like this in practice?
+
+
+
+\\minimize \begin{bmatrix}
+x_1 & x_2 & x_3
+\end{bmatrix}
+
+\begin{bmatrix}
+2 & -2  & -3 \\ 
+5 & 0 & 3 \\ 
+1 & 1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ 
+x_2 \\ 
+x_3
+\end{bmatrix}
+
++ \begin{bmatrix}
+2 & -2  & -3 \\ 
+5 & 0 & 3 \\ 
+1 & 1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ 
+x_2 \\ 
+x_3
+\end{bmatrix}
+
+\\
+\\
+\\ subject\ to \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \
+
+\begin{bmatrix}
+2 & -2  & -3 \\ 
+5 & 0 & 3 \\ 
+1 & 1 & 0
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\ 
+x_2 \\ 
+x_3
+\end{bmatrix} = \begin{bmatrix}
+3 \\ 
+4 \\ 
+5
+\end{bmatrix}
