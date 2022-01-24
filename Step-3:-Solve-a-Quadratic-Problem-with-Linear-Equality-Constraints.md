@@ -2,11 +2,26 @@
 
 Now that we can represent matrices in code and use them to solve systems of linear equations, we're finally ready to optimize something!
 
-Specifically, that something is a quadratic problem with linear equality constraints. That's kind of a mouthful so let's break this down:
+Specifically, that something is one of these problems:
 
-* A quadratic problem is a function that takes a vector `x` and returns the sum of any combination of `k* x[i]` * `x[j]` and `l * x[i]` where `k` / `l` are any multipliers you like and `i` / `j` are any indices of `x`.
+![](https://user-images.githubusercontent.com/2457362/150706181-58dd2074-8832-48aa-943e-ce91695fdb58.png)
+
+If this expression makes perfect sense to you then [skip ahead]()! If not then let's break this down a bit.
+
+First off, here's an example of a quadratic problem:
+
+
+
+ a quadratic problem with linear equality constraints. That's kind of a mouthful so let's break this down:
+
+* A quadratic function that takes a vector `x` and returns something to the effect of `x[1]^2 + `the sum of any combination of `k* x[i]` * `x[j]` and `l * x[i]` where `k` / `l` are any multipliers you like and `i` / `j` are any indices of `x`.
 * Linear equality constraints means that 
 
+## Solving Quadratic Problems with Linear Equality Constraints
+
+At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, its structure happens to lend itself quite nicely to optimizing and ultimately boils down to solving a system of linear equations!
+
+Before we get into all that though, let's go over what constitutes optimality in this case and for that we need to talk about the KKT conditions (insert obligatory explanation of why they're not just called the KT conditions here) 
 
 In any optimization problem we 
 
@@ -14,7 +29,6 @@ What this means is that we want to find the values for some set of decision vari
 
  A quadratic problem means that the function to be minimized can contain the first or second powers of any of the decision variables   , which can be written like so:
 
-![](https://user-images.githubusercontent.com/2457362/150706181-58dd2074-8832-48aa-943e-ce91695fdb58.png)
 
 There's a fair bit going on in that short expression so let's look at a concrete example to better . Here's one with three decision variables (i.e. `x` has three elements) and two equality constraints: break it down a bit before we think about solving it.
 
