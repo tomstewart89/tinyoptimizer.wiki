@@ -21,7 +21,7 @@ Just as with the equations on the previous page, we can turn this expression int
 
  
 
-## Solving Quadratic Problems with Linear Equality Constraints
+# Solving Quadratic Problems with Linear Equality Constraints
 
 At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, its first and second derivates lend themselves quite nicely to optimization and ultimately it boils down to solving a system of linear equations!
 
