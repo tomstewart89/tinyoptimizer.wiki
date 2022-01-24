@@ -2,9 +2,17 @@ Now that we can represent matrices in code and use them to solve systems of line
 
 Specifically, that something is a quadratic problem with linear equality constraints:
 
-![](https://user-images.githubusercontent.com/2457362/150670985-ad100c55-4a0d-4bae-95f3-15b44a0a4880.png)
+![](https://user-images.githubusercontent.com/2457362/150706181-58dd2074-8832-48aa-943e-ce91695fdb58.png)
 
-To make that a bit more concrete, here's an example of such a problem:
+To better understand the anatomy of one of these problems, let's look at a concrete example. Here's one with three decision variables (i.e. `x` has three elements) and two equality constraints:
+
+![](https://user-images.githubusercontent.com/2457362/150705863-0a3ccd5a-4b41-44ee-a5b9-8d0c264a18c8.png)
+
+(Note that the `^T`s here represent )
+
+At this point you might be thinking that this is an oddly specific problem set up 
+That expression might be a bit too compact to  
+
 
 
 
