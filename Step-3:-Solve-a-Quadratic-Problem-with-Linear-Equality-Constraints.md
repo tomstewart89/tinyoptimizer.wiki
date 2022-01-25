@@ -19,15 +19,17 @@ The things to note here are:
 * That output is made up of the sum of the elements of `x` multiplied with each other or with some constant
 * The input is one or more variables `x_1` ... `x_n` (which we want to solve for)
 
-Just as with the equations on the previous page, we can turn this expression into a much more lovely compact one using matrix notation:
+Just as with the equations on the previous page, we can turn this expression into a much more lovely, compact one using matrix notation:
 
-![](https://user-images.githubusercontent.com/2457362/150913333-2f6b2f59-e009-4859-b94a-f9bd29d4a7fb.png)
+![](https://user-images.githubusercontent.com/2457362/150914503-7a4da036-b334-427a-add5-7cdb895d580d.png)
 
 Note that the terms involving two elements of `x` multiplied together are gathered up into that matrix on the left and the rest are collected in the vector on the right. Note that we technically could add a constant to this function, but it won't change the optimal `x` so we needn't bother.
 
 If we generalize and denote that matrix above as `Q` and the vector as `c` then we arrive at the top half of the problem definition at the top of this page.
 
-## .. with Linear Equality Constraints
+## ... with Linear Equality Constraints
+
+Equality 
 
 # Our First Optimization
 
