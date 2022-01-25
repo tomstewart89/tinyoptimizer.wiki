@@ -29,10 +29,10 @@ If we generalize and denote that matrix above as `Q` and the vector as `c` then 
 
 ## ... with Linear Equality Constraints
 
-Equality 
+Equality constraints are, as the name suggests, qualifications that we put on the optimization problem to say that in the process of 
 
 # Our First Optimization
 
-At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, its first and second derivates lend themselves quite nicely to optimization and ultimately it boils down to solving a system of linear equations!
+At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, its first and second derivatives lend themselves very nicely to optimization and ultimately it boils down to solving a system of linear equations!
 
 Before we get into all that though, let's go over what constitutes optimality in this case and for that we need to talk about lagrange multipliers and the KKT conditions.
