@@ -8,7 +8,9 @@ Specifically, that `something` is one of these problems:
 
 If this expression makes perfect sense to you then [skip ahead](https://github.com/tomstewart89/tinyoptimizer/wiki/Step-3:-Solve-a-Quadratic-Problem-with-Linear-Equality-Constraints#solving-quadratic-problems-with-linear-equality-constraints)! If not then let's break this down a bit.
 
-First off, here's an example of a quadratic problem:
+## Quadratic Problems
+
+First off, here's an example of a quadratic function:
 
 ![](https://user-images.githubusercontent.com/2457362/150784258-8fcfa147-bd38-45b0-8719-beb5507f466a.png)
 
@@ -19,9 +21,15 @@ The things to note here are:
 
 Just as with the equations on the previous page, we can turn this expression into a much more lovely compact one using matrix notation:
 
- 
+![](https://user-images.githubusercontent.com/2457362/150913333-2f6b2f59-e009-4859-b94a-f9bd29d4a7fb.png)
 
-# Solving Quadratic Problems with Linear Equality Constraints
+Note that the terms involving two elements of `x` multiplied together are gathered up into that matrix on the left and the rest are collected in the vector on the right. Note that we technically could add a constant to this function, but it won't change the optimal `x` so we needn't bother.
+
+If we generalize and denote that matrix above as `Q` and the vector as `c` then we arrive at the top half of the problem definition at the top of this page.
+
+## .. with Linear Equality Constraints
+
+# Our First Optimization
 
 At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, its first and second derivates lend themselves quite nicely to optimization and ultimately it boils down to solving a system of linear equations!
 
