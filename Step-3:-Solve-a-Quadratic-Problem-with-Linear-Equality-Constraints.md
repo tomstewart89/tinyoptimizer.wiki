@@ -29,7 +29,19 @@ If we generalize and denote that matrix above as `Q` and the vector as `c` then 
 
 ## ... with Linear Equality Constraints
 
-Equality constraints are, as the name suggests, qualifications that we put on the optimization problem to say that in the process of 
+Constraints are, as the name suggests, rules that we place on the values of `x` while we attempt the minimize the cost function. In this case we're dealing with linear equality constraints (as opposed to non-linear and/or inequality constraints that we'll look at later) which means that some linear combination of the terms in `x` should add up to equal some constant. For example:
+
+![](https://user-images.githubusercontent.com/2457362/151085392-2660e83d-9186-41b7-a068-6745895d69ac.png)
+
+We can impose multiple constraints so long as together they don't rule out every possible value for `x`, so let's add another:
+
+![](https://user-images.githubusercontent.com/2457362/151085841-9385e9ce-909a-4c78-8a60-5015bc243a7b.png)
+
+And as usual we can use matrix notation to express this more nicely:
+
+![](https://user-images.githubusercontent.com/2457362/151086185-76c0cefa-fea9-4865-bc7c-98e41db65d15.png)
+
+And if we denote the matrix on the left as `A` and the vector on the right side of the equality as `b` then we end up with the bottom half of the problem definition at the top of this page.
 
 # Our First Optimization
 
