@@ -25,7 +25,9 @@ Just as with the equations on the previous page, we can turn this expression int
 
 Note that the terms involving two elements of `x` multiplied together are gathered up into that matrix on the left and the rest are collected in the vector on the right. Note that we technically could add a constant to this function, but it won't change the optimal `x` so we needn't bother.
 
-If we generalize and denote that matrix above as `Q` and the vector as `c` then we arrive at the top half of the problem definition at the top of this page.
+If we generalize and denote that matrix above as `Q` and the vector as `c` then we arrive at the top half of the problem definition at the top of this page:
+
+![](https://user-images.githubusercontent.com/2457362/151467403-6e7b604c-43d5-44ff-9f07-221c277bee75.png)
 
 ## ... with Linear Equality Constraints
 
@@ -43,13 +45,29 @@ And as usual we can use matrix notation to express this more nicely:
 
 And if we denote the matrix on the left as `A` and the vector on the right side of the equality as `b` then we end up with the bottom half of the problem definition at the top of this page.
 
+Note that for reasons that we'll see in a moment, it's more convenient to move `b` to the left side of the equality and now the whole function (that we'll denote `h`) just needs to equal zero:
+
+![](https://user-images.githubusercontent.com/2457362/151467389-e6a7a440-2c79-4da7-b605-bab65cff55bf.png)
+
 # Our First Optimization
 
-At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, optimizing this particular problem ultimately it boils down to solving a system of linear equations!
+At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, optimizing this particular problem boils down to solving a system of linear equations! Before we get into all that though, we have to talk about Lagrange multipliers.
 
-Before we get into all that though, let's go over what constitutes optimality in this case and for that we need to talk about lagrange multipliers and the KKT conditions.
+## Lagrange Multipliers
 
-## The Lagrangian and Lagrange Multipliers
+In short, the method of Lagrange multipliers allows us to convert a constrained optimization problem (like the one above) into an unconstrained one. There's a bunch of good ways to solve unconstrained optimization problems so from there we can use gradient descent (more on that later) or even just directly solve for the values of `x` for which the cost function has a gradient of zero.
+
+To do that we need to form what's called the Lagrangian which looks like this:
+
+![](https://user-images.githubusercontent.com/2457362/151469850-f0fb12ea-122e-41d5-be9c-ceff0776ff23.png)
+
+And in this case looks like this:
+
+![](https://user-images.githubusercontent.com/2457362/151469856-a0729188-51c0-4e0a-a114-1d59fb6533f6.png)
+
+Honestly, lagrange multipliers baffled me for quite a while,  
+
+
 
 
 
