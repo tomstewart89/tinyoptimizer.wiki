@@ -61,9 +61,13 @@ To do that we need to form what's called the Lagrangian which looks like this:
 
 ![](https://user-images.githubusercontent.com/2457362/151469850-f0fb12ea-122e-41d5-be9c-ceff0776ff23.png)
 
-And in this case looks like this:
+And for the case of a `Quadratic Problem with Linear Equality Constraints` the lagrangian looks like this:
 
 ![](https://user-images.githubusercontent.com/2457362/151469856-a0729188-51c0-4e0a-a114-1d59fb6533f6.png)
+
+If we consider a problem with 3 decision varaiables and 2 constraints then we can expand this matrix notation like so:
+
+
 
 Honestly, lagrange multipliers baffled me for quite a while,  
 
@@ -71,3 +75,23 @@ Honestly, lagrange multipliers baffled me for quite a while,
 
 
 
+\mathcal{L}(x,\lambda) = 
+\begin{bmatrix}
+x_1 & x_2 & x_3 
+\end{bmatrix}
+\begin{bmatrix}
+q_{11} & q_{12} & q_{13}\\ 
+q_{21} & q_{22} & q_{23}\\
+q_{31} & q_{32} & q_{33}
+\end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} +
+\begin{bmatrix} c_1 & c_2 & c_3 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+\begin{bmatrix} \lambda_1 & \lambda_2 \end{bmatrix}
+
+({}\begin{bmatrix}
+a_{11} & a_{12} & a_{13}\\ 
+a_{21} & a_{22} & a_{23}
+\end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} -
+\begin{bmatrix} b_1 \\ b_2 \end{bmatrix})
