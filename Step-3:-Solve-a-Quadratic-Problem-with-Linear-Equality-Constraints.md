@@ -63,13 +63,26 @@ To do that we need to form what's called the Lagrangian which looks like this:
 
 And for the case of a `Quadratic Problem with Linear Equality Constraints` the lagrangian looks like this:
 
-![](https://user-images.githubusercontent.com/2457362/151469856-a0729188-51c0-4e0a-a114-1d59fb6533f6.png)
+![](https://user-images.githubusercontent.com/2457362/151486765-22bc9503-08f3-45cf-a212-5d749845c090.png)
 
 If we consider a problem with 3 decision varaiables and 2 constraints then we can expand this matrix notation like so:
 
 
 
 Honestly, lagrange multipliers baffled me for quite a while,  
+
+
+>>> minimize(f,[0,0,0], constraints=cons)
+     fun: 1.9198249300845838
+     jac: array([-5.35984564,  0.22478998, 13.40336096])
+ message: 'Optimization terminated successfully.'
+    nfev: 31
+     nit: 6
+    njev: 6
+  status: 0
+ success: True
+       x: array([-1.55042012,  1.68366947, -1.02016805])
+>>> 
 
 
 
