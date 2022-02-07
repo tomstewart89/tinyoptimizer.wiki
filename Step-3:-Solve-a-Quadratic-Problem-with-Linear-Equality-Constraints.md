@@ -49,62 +49,16 @@ Note that for reasons that we'll see in a moment, it's more convenient to move `
 
 ![](https://user-images.githubusercontent.com/2457362/151467389-e6a7a440-2c79-4da7-b605-bab65cff55bf.png)
 
-# Our First Optimization
+# And How To Optimize Them
 
 At this point you might be thinking that this problem formulation is oddly specific and a strange choice for the very first thing to try to optimize. As it turns out though, optimizing this particular problem boils down to solving a system of linear equations! Before we get into all that though, we have to talk about Lagrange multipliers.
 
 ## Lagrange Multipliers
 
-In short, the method of Lagrange multipliers allows us to convert a constrained optimization problem (like the one above) into an unconstrained one. There's a bunch of good ways to solve unconstrained optimization problems so from there we can use gradient descent (more on that later) or even just directly solve for the values of `x` for which the cost function has a gradient of zero.
+In short, the method of Lagrange multipliers allows us to convert a constrained optimization problem into an unconstrained one. We do that by taking the constraint functions, multiplying them by some unknown value, `lambda` and sticking them in the cost function. In the case of the example we were looking at above, this looks like:
 
-To do that we need to form what's called the Lagrangian which looks like this:
+![](https://user-images.githubusercontent.com/2457362/152714316-71f98429-5564-4eae-af89-ac1edb7dcb48.png)
 
-![](https://user-images.githubusercontent.com/2457362/151469850-f0fb12ea-122e-41d5-be9c-ceff0776ff23.png)
-
-And for the case of a `Quadratic Problem with Linear Equality Constraints` the lagrangian looks like this:
+As usual, we can tidy this expression up using matrix notation like so:
 
 ![](https://user-images.githubusercontent.com/2457362/151486765-22bc9503-08f3-45cf-a212-5d749845c090.png)
-
-If we consider a problem with 3 decision varaiables and 2 constraints then we can expand this matrix notation like so:
-
-
-
-Honestly, lagrange multipliers baffled me for quite a while,  
-
-
->>> minimize(f,[0,0,0], constraints=cons)
-     fun: 1.9198249300845838
-     jac: array([-5.35984564,  0.22478998, 13.40336096])
- message: 'Optimization terminated successfully.'
-    nfev: 31
-     nit: 6
-    njev: 6
-  status: 0
- success: True
-       x: array([-1.55042012,  1.68366947, -1.02016805])
->>> 
-
-
-
-
-
-\mathcal{L}(x,\lambda) = 
-\begin{bmatrix}
-x_1 & x_2 & x_3 
-\end{bmatrix}
-\begin{bmatrix}
-q_{11} & q_{12} & q_{13}\\ 
-q_{21} & q_{22} & q_{23}\\
-q_{31} & q_{32} & q_{33}
-\end{bmatrix}
-\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} +
-\begin{bmatrix} c_1 & c_2 & c_3 \end{bmatrix}
-\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
-\begin{bmatrix} \lambda_1 & \lambda_2 \end{bmatrix}
-
-({}\begin{bmatrix}
-a_{11} & a_{12} & a_{13}\\ 
-a_{21} & a_{22} & a_{23}
-\end{bmatrix}
-\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} -
-\begin{bmatrix} b_1 \\ b_2 \end{bmatrix})
